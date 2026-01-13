@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de IMC</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f8ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 300px;
+    }
+    input {
+      width: 80%;
+      padding: 8px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 20px;
+      background: #1e90ff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #0b6fc3;
+    }
+    p {
+      font-weight: bold;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Calculadora de IMC 🏋️‍♂️</h2>
+    <input type="number" id="peso" placeholder="Peso (kg)">
+    <input type="number" id="altura" placeholder="Altura (m)">
+    <button onclick="calcularIMC()">Calcular</button>
+    <p id="resultadoIMC">IMC: </p>
+    <p id="classificacaoIMC">Classificação: </p>
+  </div>
+
+  <script>
+    function calcularIMC() {
+      // Capturando valores dos inputs
+      const peso = parseFloat(document.getElementById("peso").value);
+      const altura = parseFloat(document.getElementById("altura").value);
+
+      if (!peso || !altura) {
+        alert("Por favor, insira valores válidos de peso e altura! ⚠️");
+        return;
+      }
+
+      // Calculando IMC
+      const imc = peso / (altura * altura);
+      const imcArredondado = imc.toFixed(2);
+
+      // Exibindo o valor do IMC
+      document.getElementById("resultadoIMC").innerText = `IMC: ${imcArredondado}`;
+
+      // Classificação do IMC
+      let classificacao = "";
+      if (imc < 18.5) {
+        classificacao = "Abaixo do peso 😕";
+      } else if (imc < 25) {
+        classificacao = "Peso normal 🙂";
+      } else if (imc < 30) {
+        classificacao = "Sobrepeso 😐";
+      } else if (imc < 35) {
+        classificacao = "Obesidade grau I 😟";
+      } else if (imc < 40) {
+        classificacao = "Obesidade grau II 😧";
+      } else {
+        classificacao = "Obesidade grau III 😱";
+      }
+
+      // Exibindo a classificação
+      document.getElementById("classificacaoIMC").innerText = `Classificação: ${classificacao}`;
+    }
+  </script>
+
+</body>
+</html>
